@@ -32,21 +32,9 @@ body {
   position: relative;
 }
 
-/* ── Floating hearts ── */
-.hearts-bg {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-.heart-float {
-  position: absolute;
-  bottom: -60px;
-  opacity: 0;
-  animation: floatUp linear infinite;
-  user-select: none;
-}
+/* Floating hearts bg */
+.hearts-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.heart-float { position: absolute; bottom: -60px; opacity: 0; animation: floatUp linear infinite; user-select: none; }
 @keyframes floatUp {
   0%   { transform: translateY(0) rotate(-12deg); opacity: 0; }
   8%   { opacity: .35; }
@@ -54,38 +42,19 @@ body {
   100% { transform: translateY(-110vh) rotate(12deg); opacity: 0; }
 }
 
-/* ── Pages ── */
-.page {
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 100vh;
-  padding: 2rem 1rem;
-  position: relative;
-  z-index: 1;
-}
-.page.active {
-  display: flex;
-  animation: fadeSlide .65s cubic-bezier(.4,0,.2,1) both;
-}
-@keyframes fadeSlide {
-  from { opacity: 0; transform: translateY(30px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+/* Pages */
+.page { display: none; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-height: 100vh; padding: 2rem 1rem; position: relative; z-index: 1; }
+.page.active { display: flex; animation: fadeSlide .65s cubic-bezier(.4,0,.2,1) both; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
-/* ── Card ── */
+/* Card */
 .card {
   background: var(--card-bg);
   border-radius: var(--radius);
   padding: 2.8rem 2.8rem 2.4rem;
   max-width: 500px;
   width: 100%;
-  box-shadow:
-    0 2px 0 #f5dde2,
-    0 8px 32px rgba(232,68,90,.10),
-    0 32px 80px rgba(232,68,90,.07);
+  box-shadow: 0 2px 0 #f5dde2, 0 8px 32px rgba(232,68,90,.10), 0 32px 80px rgba(232,68,90,.07);
   border: 1.5px solid #fce8ec;
   text-align: center;
   position: relative;
@@ -101,343 +70,111 @@ body {
   background-size: 300% 100%;
   animation: shimmer 4s linear infinite;
 }
-@keyframes shimmer {
-  0%   { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* Typography */
+.page-badge { display: inline-block; font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--rose); background: var(--rose-pale); border: 1px solid var(--rose-light); padding: .28rem .9rem; border-radius: 50px; margin-bottom: 1.4rem; }
+.emoji-big { font-size: 3.2rem; display: block; margin-bottom: 1rem; animation: bounce 2.2s ease-in-out infinite; }
+@keyframes bounce { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-9px) scale(1.05); } }
+h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.05rem; font-weight: 600; color: var(--dark); line-height: 1.25; margin-bottom: .6rem; }
+h1 em { color: var(--rose); font-style: italic; }
+.subtitle { color: var(--muted); font-size: .83rem; font-weight: 300; margin-bottom: 2.2rem; letter-spacing: .03em; }
+
+/* Buttons */
+.btn-wrap { display: flex; gap: 1.2rem; justify-content: center; align-items: center; position: relative; min-height: 54px; }
+.btn { padding: .8rem 2.2rem; border-radius: 50px; border: none; font-size: .95rem; font-family: 'DM Sans', sans-serif; font-weight: 500; cursor: pointer; transition: transform .15s, box-shadow .15s; white-space: nowrap; min-width: 100px; }
+.btn-yes { background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%); color: #fff; box-shadow: 0 6px 20px rgba(232,68,90,.38); z-index: 2; }
+.btn-yes:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 28px rgba(232,68,90,.48); }
+.btn-no { background: #fff; color: #ccc; border: 1.5px solid #eee; position: relative; z-index: 2; min-width: 100px; }
+
+/* Heart explosion */
+.heart-burst { position: fixed; inset: 0; pointer-events: none; z-index: 100; overflow: hidden; }
+.burst-heart { position: absolute; font-size: 1.5rem; opacity: 0; animation: burstFly .8s ease-out forwards; }
+@keyframes burstFly {
+  0%   { opacity: 1; transform: translate(0,0) scale(0.5); }
+  60%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.2); }
 }
 
-/* ── Typography ── */
-.page-badge {
-  display: inline-block;
-  font-size: .72rem;
-  font-weight: 500;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--rose);
-  background: var(--rose-pale);
-  border: 1px solid var(--rose-light);
-  padding: .28rem .9rem;
-  border-radius: 50px;
-  margin-bottom: 1.4rem;
+/* Joke overlay */
+.joke-overlay {
+  position: fixed; inset: 0;
+  background: rgba(232,68,90,.95);
+  z-index: 200;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .4s;
 }
-.emoji-big {
-  font-size: 3.2rem;
-  display: block;
-  margin-bottom: 1rem;
-  animation: bounce 2.2s ease-in-out infinite;
-}
-@keyframes bounce {
-  0%,100% { transform: translateY(0) scale(1); }
-  50%      { transform: translateY(-9px) scale(1.05); }
-}
-h1 {
+.joke-overlay.show { opacity: 1; pointer-events: all; }
+.joke-overlay-text {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 2.05rem;
-  font-weight: 600;
-  color: var(--dark);
-  line-height: 1.25;
-  margin-bottom: .6rem;
-}
-h1 em {
-  color: var(--rose);
-  font-style: italic;
-}
-.subtitle {
-  color: var(--muted);
-  font-size: .83rem;
-  font-weight: 300;
-  margin-bottom: 2.2rem;
-  letter-spacing: .03em;
-}
-
-/* ── Button group ── */
-.btn-wrap {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  min-height: 54px;
-}
-.btn {
-  padding: .8rem 2rem;
-  border-radius: 50px;
-  border: none;
-  font-size: .95rem;
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 500;
-  cursor: pointer;
-  transition: transform .15s, box-shadow .15s;
-  white-space: nowrap;
-}
-.btn-yes {
-  background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%);
+  font-size: 2rem;
   color: #fff;
-  box-shadow: 0 6px 20px rgba(232,68,90,.38);
-  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  line-height: 1.4;
+  animation: pulseTxt 1s ease-in-out infinite;
 }
-.btn-yes:hover {
-  transform: translateY(-3px) scale(1.04);
-  box-shadow: 0 10px 28px rgba(232,68,90,.48);
-}
-.btn-no {
-  background: #fff;
-  color: #ccc;
-  border: 1.5px solid #eee;
-  position: relative;
-  z-index: 2;
-  transition: font-size .2s, padding .2s, color .2s;
-}
+@keyframes pulseTxt { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+.joke-overlay-sub { color: rgba(255,255,255,.75); font-size: .9rem; margin-top: .8rem; }
 
-/* ── Calendar (page 3) ── */
-.calendar-wrap {
-  width: 100%;
-  margin-bottom: 1.5rem;
-}
-.cal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1rem;
-}
-.cal-header h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--dark);
-  text-transform: capitalize;
-}
-.cal-nav {
-  background: none;
-  border: 1.5px solid #eee;
-  border-radius: 50%;
-  width: 34px; height: 34px;
-  cursor: pointer;
-  font-size: 1rem;
-  color: var(--muted);
-  display: flex; align-items: center; justify-content: center;
-  transition: border-color .2s, color .2s;
-}
+/* Calendar */
+.calendar-wrap { width: 100%; margin-bottom: 1.5rem; }
+.cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.cal-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--dark); text-transform: capitalize; }
+.cal-nav { background: none; border: 1.5px solid #eee; border-radius: 50%; width: 34px; height: 34px; cursor: pointer; font-size: 1rem; color: var(--muted); display: flex; align-items: center; justify-content: center; transition: border-color .2s, color .2s; }
 .cal-nav:hover { border-color: var(--rose); color: var(--rose); }
-.cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-}
-.cal-day-label {
-  font-size: .72rem;
-  font-weight: 500;
-  color: var(--muted);
-  text-align: center;
-  padding: .3rem 0;
-  letter-spacing: .06em;
-}
-.cal-day {
-  position: relative;
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  font-size: .88rem;
-  cursor: pointer;
-  color: var(--dark);
-  transition: background .15s, color .15s, transform .15s;
-  border: none;
-  background: none;
-}
-.cal-day:hover:not(.empty):not(.past) {
-  background: var(--rose-pale);
-  color: var(--rose);
-  transform: scale(1.12);
-}
-.cal-day.selected {
-  background: var(--rose) !important;
-  color: #fff !important;
-  box-shadow: 0 4px 14px rgba(232,68,90,.4);
-}
-.cal-day.today {
-  font-weight: 700;
-  color: var(--rose);
-}
-.cal-day.past { color: #ddd; cursor: default; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-day-label { font-size: .72rem; font-weight: 500; color: var(--muted); text-align: center; padding: .3rem 0; letter-spacing: .06em; }
+.cal-day { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: .88rem; cursor: pointer; color: var(--dark); transition: background .15s, color .15s, transform .15s; border: none; background: none; }
+.cal-day:hover:not(.empty):not(.past) { background: var(--rose-pale); color: var(--rose); transform: scale(1.12); }
+.cal-day.selected { background: var(--rose) !important; color: #fff !important; box-shadow: 0 4px 14px rgba(232,68,90,.4); }
+.cal-day.today { font-weight: 700; color: var(--rose); }
+.cal-day.past  { color: #ddd; cursor: default; }
 .cal-day.empty { cursor: default; }
-
-/* Tooltip */
-.cal-tip {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--dark);
-  color: #fff;
-  font-size: .72rem;
-  padding: .35rem .7rem;
-  border-radius: 8px;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity .2s;
-  z-index: 10;
-}
-.cal-tip::after {
-  content: '';
-  position: absolute;
-  top: 100%; left: 50%;
-  transform: translateX(-50%);
-  border: 5px solid transparent;
-  border-top-color: var(--dark);
-}
+.cal-tip { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--dark); color: #fff; font-size: .72rem; padding: .35rem .7rem; border-radius: 8px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .2s; z-index: 10; }
+.cal-tip::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: var(--dark); }
 .cal-day:hover .cal-tip { opacity: 1; }
-
-/* Time picker */
-.time-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .8rem;
-  margin-top: .8rem;
-}
-.time-wrap label {
-  font-size: .82rem;
-  color: var(--muted);
-  font-weight: 400;
-}
-.time-input {
-  border: 1.5px solid #eee;
-  border-radius: 12px;
-  padding: .55rem 1rem;
-  font-family: 'DM Sans', sans-serif;
-  font-size: .95rem;
-  color: var(--dark);
-  outline: none;
-  transition: border-color .2s;
-  width: 120px;
-  text-align: center;
-}
+.time-wrap { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: .8rem; }
+.time-wrap label { font-size: .82rem; color: var(--muted); }
+.time-input { border: 1.5px solid #eee; border-radius: 12px; padding: .55rem 1rem; font-family: 'DM Sans', sans-serif; font-size: .95rem; color: var(--dark); outline: none; transition: border-color .2s; width: 120px; text-align: center; }
 .time-input:focus { border-color: var(--rose); }
 
-/* ── Activities (page 4) ── */
-.activities-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: .75rem;
-  width: 100%;
-  margin-bottom: 1.8rem;
-}
-.activity-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .35rem;
-  padding: 1rem .8rem;
-  border-radius: 16px;
-  border: 2px solid #f0e8ea;
-  background: #fff;
-  cursor: pointer;
-  transition: all .2s;
-  font-family: 'DM Sans', sans-serif;
-}
+/* Activities */
+.activities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: 100%; margin-bottom: 1rem; }
+.activity-btn { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: 1rem .8rem; border-radius: 16px; border: 2px solid #f0e8ea; background: #fff; cursor: pointer; transition: all .2s; font-family: 'DM Sans', sans-serif; }
 .activity-btn .act-icon { font-size: 1.8rem; }
-.activity-btn .act-name {
-  font-size: .82rem;
-  font-weight: 500;
-  color: var(--dark);
-  line-height: 1.2;
-  text-align: center;
-}
-.activity-btn:hover {
-  border-color: var(--rose-light);
-  background: var(--rose-pale);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(232,68,90,.1);
-}
-.activity-btn.selected {
-  border-color: var(--rose);
-  background: var(--rose-pale);
-  box-shadow: 0 6px 20px rgba(232,68,90,.18);
-}
+.activity-btn .act-name { font-size: .82rem; font-weight: 500; color: var(--dark); line-height: 1.2; text-align: center; }
+.activity-btn:hover { border-color: var(--rose-light); background: var(--rose-pale); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(232,68,90,.1); }
+.activity-btn.selected { border-color: var(--rose); background: var(--rose-pale); box-shadow: 0 6px 20px rgba(232,68,90,.18); }
 .activity-btn.selected .act-name { color: var(--rose); }
 
-/* ── Address (page 5) ── */
-.input-wrap {
-  width: 100%;
-  margin-bottom: 1.8rem;
-}
-.fancy-input {
-  width: 100%;
-  border: 2px solid #f0e8ea;
-  border-radius: 16px;
-  padding: 1rem 1.2rem;
-  font-family: 'DM Sans', sans-serif;
-  font-size: .95rem;
-  color: var(--dark);
-  outline: none;
-  transition: border-color .2s, box-shadow .2s;
-  resize: none;
-  min-height: 90px;
-  background: #fff;
-}
+/* Restaurant field */
+.resto-field { width: 100%; margin-bottom: 1rem; display: none; animation: fadeSlide .4s ease both; }
+.resto-field.visible { display: block; }
+.resto-label { font-size: .8rem; color: var(--muted); margin-bottom: .4rem; text-align: left; display: block; }
+
+/* Address */
+.input-wrap { width: 100%; margin-bottom: .6rem; }
+.fancy-input { width: 100%; border: 2px solid #f0e8ea; border-radius: 16px; padding: 1rem 1.2rem; font-family: 'DM Sans', sans-serif; font-size: .95rem; color: var(--dark); outline: none; transition: border-color .2s, box-shadow .2s; resize: none; min-height: 90px; background: #fff; }
 .fancy-input::placeholder { color: #ccc; }
-.fancy-input:focus {
-  border-color: var(--rose);
-  box-shadow: 0 0 0 4px rgba(232,68,90,.08);
-}
+.fancy-input:focus { border-color: var(--rose); box-shadow: 0 0 0 4px rgba(232,68,90,.08); }
+.addr-joke { font-size: .8rem; color: var(--rose); background: var(--rose-pale); border: 1px solid var(--rose-light); border-radius: 10px; padding: .5rem .9rem; margin-bottom: 1rem; opacity: 0; transition: opacity .3s; text-align: center; }
+.addr-joke.visible { opacity: 1; }
 
-/* ── Final page ── */
-.confetti-wrap {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-.confetti-piece {
-  position: absolute;
-  top: -20px;
-  width: 10px; height: 10px;
-  opacity: 0;
-  animation: confettiFall linear forwards;
-  border-radius: 2px;
-}
-@keyframes confettiFall {
-  0%   { opacity: 1; transform: translateY(0) rotate(0deg); }
-  100% { opacity: 0; transform: translateY(110vh) rotate(720deg); }
-}
+/* Submit */
+.btn-submit { width: 100%; padding: .95rem; border-radius: 50px; border: none; background: linear-gradient(135deg, var(--rose), var(--rose-dark)); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500; cursor: pointer; box-shadow: 0 6px 22px rgba(232,68,90,.38); transition: transform .15s, box-shadow .15s; margin-top: .6rem; }
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(232,68,90,.46); }
 
-/* ── Submit button ── */
-.btn-submit {
-  width: 100%;
-  padding: .95rem;
-  border-radius: 50px;
-  border: none;
-  background: linear-gradient(135deg, var(--rose), var(--rose-dark));
-  color: #fff;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 1rem;
-  font-weight: 500;
-  cursor: pointer;
-  box-shadow: 0 6px 22px rgba(232,68,90,.38);
-  transition: transform .15s, box-shadow .15s;
-}
-.btn-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(232,68,90,.46);
-}
+/* Confetti */
+.confetti-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.confetti-piece { position: absolute; top: -20px; opacity: 0; animation: confettiFall linear forwards; border-radius: 2px; }
+@keyframes confettiFall { 0% { opacity: 1; transform: translateY(0) rotate(0deg); } 100% { opacity: 0; transform: translateY(110vh) rotate(720deg); } }
 
-/* ── Progress dots ── */
-.progress {
-  display: flex;
-  gap: 6px;
-  justify-content: center;
-  margin-top: 1.6rem;
-}
-.dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: #f0e8ea;
-  transition: background .3s, transform .3s;
-}
+/* Progress */
+.progress { display: flex; gap: 6px; justify-content: center; margin-top: 1.6rem; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #f0e8ea; transition: background .3s, transform .3s; }
 .dot.active { background: var(--rose); transform: scale(1.3); }
 .dot.done   { background: var(--rose-light); }
 </style>
@@ -446,58 +183,56 @@ h1 em {
 
 <div class="hearts-bg" id="heartsBg"></div>
 
-<!-- ═══════════════ PAGE 1 ═══════════════ -->
+<!-- Joke overlay (page 4) -->
+<div class="joke-overlay" id="jokeOverlay">
+  <div class="joke-overlay-text">T'inquiète pas pour l'argent,<br>quand je cours, tu cours 😌💕</div>
+  <div class="joke-overlay-sub">Choisis ton activité dans un instant…</div>
+</div>
+
+<!-- Heart burst layer -->
+<div class="heart-burst" id="heartBurst"></div>
+
+<!-- PAGE 1 -->
 <div class="page active" id="page1">
   <div class="card">
     <span class="page-badge">💌 Question importante</span>
     <span class="emoji-big">💌</span>
     <h1>Hé <em>Sajdath</em>,<br>ça te dit un date ?</h1>
     <p class="subtitle">Réfléchis bien… très bien… 👀</p>
-    <div class="btn-wrap" id="wrap1">
-      <button class="btn btn-yes" onclick="goTo(2)">Oui 🥰</button>
-      <button class="btn btn-no" id="no1" onmouseover="escape(this,1)" onclick="escape(this,1)">Non 🙄</button>
+    <div class="btn-wrap">
+      <button class="btn btn-yes" onclick="yesPage1()">Oui</button>
+      <button class="btn btn-no" id="no1" onmouseover="escape(this,1)" onclick="escape(this,1)">Non</button>
     </div>
   </div>
   <div class="progress">
-    <div class="dot active" id="d1"></div>
-    <div class="dot" id="d2"></div>
-    <div class="dot" id="d3"></div>
-    <div class="dot" id="d4"></div>
-    <div class="dot" id="d5"></div>
-    <div class="dot" id="d6"></div>
+    <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
   </div>
 </div>
 
-<!-- ═══════════════ PAGE 2 ═══════════════ -->
+<!-- PAGE 2 -->
 <div class="page" id="page2">
   <div class="card">
     <span class="page-badge">😏 Question bonus</span>
-    <span class="emoji-big" style="animation-delay:.2s">😏</span>
+    <span class="emoji-big">😏</span>
     <h1>D'abord… est-ce que<br>tu <em>m'aimes</em> ?</h1>
     <p class="subtitle">La réponse ne changera rien… ou peut-être que si 👀</p>
-    <div class="btn-wrap" id="wrap2">
-      <button class="btn btn-yes" onclick="goTo(3)">Oui 💕</button>
-      <button class="btn btn-no" id="no2" onmouseover="escape(this,2)" onclick="escape(this,2)">Non 😤</button>
+    <div class="btn-wrap">
+      <button class="btn btn-yes" onclick="goTo(3)">Oui</button>
+      <button class="btn btn-no" id="no2" onmouseover="escape(this,2)" onclick="escape(this,2)">Non</button>
     </div>
   </div>
   <div class="progress">
-    <div class="dot done"></div>
-    <div class="dot active"></div>
-    <div class="dot"></div>
-    <div class="dot"></div>
-    <div class="dot"></div>
-    <div class="dot"></div>
+    <div class="dot done"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
   </div>
 </div>
 
-<!-- ═══════════════ PAGE 3 — Calendrier ═══════════════ -->
+<!-- PAGE 3 — Calendrier -->
 <div class="page" id="page3">
   <div class="card">
     <span class="page-badge">📅 Choisis une date</span>
-    <span class="emoji-big" style="animation-delay:.1s">📅</span>
+    <span class="emoji-big">📅</span>
     <h1>Quand es-tu <em>disponible</em> ?</h1>
     <p class="subtitle">Choisis la date et l'heure qui t'arrangent 🌸</p>
-
     <div class="calendar-wrap">
       <div class="cal-header">
         <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
@@ -506,130 +241,98 @@ h1 em {
       </div>
       <div class="cal-grid" id="calGrid"></div>
     </div>
-
     <div class="time-wrap">
       <label>🕐 Heure :</label>
       <input type="time" class="time-input" id="timeInput" value="19:00">
     </div>
-
     <p id="datePreview" style="margin-top:.9rem;font-size:.82rem;color:var(--muted);min-height:1.2em;"></p>
-
     <div style="margin-top:1.4rem;">
-      <button class="btn btn-yes" onclick="validateDate()" style="width:100%;padding:.85rem;">
-        C'est parfait ✨
-      </button>
+      <button class="btn btn-yes" onclick="validateDate()" style="width:100%;padding:.85rem;">C'est parfait ✨</button>
     </div>
   </div>
   <div class="progress">
-    <div class="dot done"></div>
-    <div class="dot done"></div>
-    <div class="dot active"></div>
-    <div class="dot"></div>
-    <div class="dot"></div>
-    <div class="dot"></div>
+    <div class="dot done"></div><div class="dot done"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
   </div>
 </div>
 
-<!-- ═══════════════ PAGE 4 — Activités ═══════════════ -->
+<!-- PAGE 4 — Activités -->
 <div class="page" id="page4">
   <div class="card">
     <span class="page-badge">🎯 L'activité</span>
-    <span class="emoji-big" style="animation-delay:.15s">🎯</span>
+    <span class="emoji-big">🎯</span>
     <h1>On fait <em>quoi</em> ?</h1>
     <p class="subtitle">Choisis ce qui te fait envie 👇</p>
 
-    <div class="activities-grid" id="actGrid">
+    <div class="activities-grid">
       <button class="activity-btn" onclick="selectActivity(this,'Bowling 🎳')">
-        <span class="act-icon">🎳</span>
-        <span class="act-name">Bowling</span>
+        <span class="act-icon">🎳</span><span class="act-name">Bowling</span>
       </button>
       <button class="activity-btn" onclick="selectActivity(this,'Cinéma 🎬')">
-        <span class="act-icon">🎬</span>
-        <span class="act-name">Cinéma</span>
+        <span class="act-icon">🎬</span><span class="act-name">Cinéma</span>
       </button>
       <button class="activity-btn" onclick="selectActivity(this,'Restaurant 🍽️')">
-        <span class="act-icon">🍽️</span>
-        <span class="act-name">Restaurant</span>
+        <span class="act-icon">🍽️</span><span class="act-name">Restaurant</span>
       </button>
       <button class="activity-btn" onclick="selectActivity(this,'Promenade 🌿')">
-        <span class="act-icon">🌿</span>
-        <span class="act-name">Promenade</span>
+        <span class="act-icon">🌿</span><span class="act-name">Promenade</span>
       </button>
-      <button class="activity-btn" onclick="selectActivity(this,'Cinéma + Restaurant 🎬🍽️')">
-        <span class="act-icon">🎬🍽️</span>
-        <span class="act-name">Cinéma + Restaurant</span>
+      <button class="activity-btn" onclick="selectActivity(this,'Cinéma + Restaurant 🎬🍽️')" style="grid-column:span 2;">
+        <span class="act-icon">🎬🍽️</span><span class="act-name">Cinéma + Restaurant</span>
       </button>
       <button class="activity-btn" onclick="selectActivity(this,'Laser Game 🔫')">
-        <span class="act-icon">🔫</span>
-        <span class="act-name">Laser Game</span>
+        <span class="act-icon">🔫</span><span class="act-name">Laser Game</span>
       </button>
-      <button class="activity-btn" onclick="selectActivity(this,'Parc d\'attractions 🎡')">
-        <span class="act-icon">🎡</span>
-        <span class="act-name">Parc d'attractions</span>
+      <button class="activity-btn" onclick="selectActivity(this,'Escape Game 🔐')">
+        <span class="act-icon">🔐</span><span class="act-name">Escape Game</span>
       </button>
-      <button class="activity-btn" onclick="selectActivity(this,'Bar Arcade 🕹️')">
-        <span class="act-icon">🕹️</span>
-        <span class="act-name">Bar Arcade</span>
-      </button>
-      <button class="activity-btn" onclick="selectActivity(this,'Paint & Sip 🎨')">
-        <span class="act-icon">🎨</span>
-        <span class="act-name">Paint & Sip</span>
-      </button>
-      <button class="activity-btn" onclick="selectActivity(this,'Pique-nique 🌅')">
-        <span class="act-icon">🌅</span>
-        <span class="act-name">Pique-nique</span>
+      <button class="activity-btn" onclick="selectActivity(this,'Improvisation 🎲')" style="grid-column:span 2;">
+        <span class="act-icon">🎲</span><span class="act-name">Improvisation — on se voit et on décide sur le moment !</span>
       </button>
     </div>
 
-    <button class="btn btn-yes" onclick="validateActivity()" style="width:100%;padding:.85rem;opacity:.4;" id="actBtn" disabled>
+    <div class="resto-field" id="restoField">
+      <label class="resto-label">🍽️ Un restaurant en particulier ?</label>
+      <input type="text" class="fancy-input" id="restoInput"
+        placeholder="Ex: Chez Maman, Le Petit Bistro... 😋"
+        style="min-height:auto;padding:.75rem 1rem;">
+    </div>
+
+    <button class="btn-submit" onclick="validateActivity()" style="opacity:.4;" id="actBtn" disabled>
       Valider mon choix ✨
     </button>
   </div>
   <div class="progress">
-    <div class="dot done"></div>
-    <div class="dot done"></div>
-    <div class="dot done"></div>
-    <div class="dot active"></div>
-    <div class="dot"></div>
-    <div class="dot"></div>
+    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
   </div>
 </div>
 
-<!-- ═══════════════ PAGE 5 — Adresse ═══════════════ -->
+<!-- PAGE 5 — Adresse -->
 <div class="page" id="page5">
   <div class="card">
     <span class="page-badge">🚗 Presque fini !</span>
-    <span class="emoji-big" style="animation-delay:.1s">🚗</span>
+    <span class="emoji-big">🚗</span>
     <h1>Okay super ma <em>Hinata</em>,<br>je t'enverrai un Uber !</h1>
     <p class="subtitle">Donne-moi ton adresse et je m'occupe de tout 😇</p>
-
     <div class="input-wrap">
-      <textarea
-        class="fancy-input"
-        id="addressInput"
+      <textarea class="fancy-input" id="addressInput"
         placeholder="Ton adresse... promis je viens pas à l'improviste 😇"
-      ></textarea>
+        oninput="checkAddress()"></textarea>
     </div>
-
-    <button class="btn-submit" onclick="submitForm()">
-      Envoyer 💌
-    </button>
+    <div class="addr-joke" id="addrJoke">
+      Moi non plus mais bon 😅… Allez donne la vraie adresse 👀
+    </div>
+    <button class="btn-submit" onclick="submitForm()">Envoyer 💌</button>
   </div>
   <div class="progress">
-    <div class="dot done"></div>
-    <div class="dot done"></div>
-    <div class="dot done"></div>
-    <div class="dot done"></div>
-    <div class="dot active"></div>
-    <div class="dot"></div>
+    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot active"></div><div class="dot"></div>
   </div>
 </div>
 
-<!-- ═══════════════ PAGE 6 — Fin ═══════════════ -->
+<!-- PAGE 6 — Fin -->
 <div class="page" id="page6">
   <div class="confetti-wrap" id="confettiWrap"></div>
   <div class="card" style="position:relative;z-index:2;">
-    <span class="emoji-big" style="font-size:4rem;animation-delay:.1s">💕</span>
+    <span class="emoji-big" style="font-size:4rem;">💕</span>
     <h1 style="font-size:2.4rem;">Super <em>Bisous</em> 💕</h1>
     <p style="color:var(--muted);margin-top:.8rem;font-size:.9rem;line-height:1.6;">
       J'attends ce moment avec impatience<br>
@@ -637,25 +340,20 @@ h1 em {
     </p>
   </div>
   <div class="progress" style="margin-top:1.6rem;">
-    <div class="dot done"></div>
-    <div class="dot done"></div>
-    <div class="dot done"></div>
-    <div class="dot done"></div>
-    <div class="dot done"></div>
-    <div class="dot active"></div>
+    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot active"></div>
   </div>
 </div>
 
-<!-- Hidden form for Formspree -->
 <form id="hiddenForm" action="https://formspree.io/f/mojyblla" method="POST" style="display:none;">
   <input type="hidden" name="date_choisie"  id="f_date">
   <input type="hidden" name="heure_choisie" id="f_heure">
   <input type="hidden" name="activite"      id="f_activite">
+  <input type="hidden" name="restaurant"    id="f_resto">
   <input type="hidden" name="adresse"       id="f_adresse">
 </form>
 
 <script>
-// ── Floating hearts ──
+// Floating hearts
 const emojis = ['❤️','🌹','💕','💌','✨','🥰','💗','🌸'];
 const bg = document.getElementById('heartsBg');
 for (let i = 0; i < 20; i++) {
@@ -666,54 +364,79 @@ for (let i = 0; i < 20; i++) {
   bg.appendChild(s);
 }
 
-// ── State ──
-let selectedDate = null;
-let selectedActivity = null;
-const noSizes = { no1: 16, no2: 16 }; // px, tracked per button
+let selectedDate = null, selectedActivity = null;
+const noSizes = { no1: 16, no2: 16 };
 
-// ── Navigation ──
+// Navigation
 function goTo(n) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page' + n).classList.add('active');
   window.scrollTo(0, 0);
+  if (n === 4) showJokeOverlay();
 }
 
-// ── Escaping "Non" button ──
+// Page 1 Oui → explosion de cœurs puis page 2
+function yesPage1() {
+  burstHearts();
+  setTimeout(() => goTo(2), 900);
+}
+
+// Heart burst
+function burstHearts() {
+  const layer = document.getElementById('heartBurst');
+  layer.innerHTML = '';
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  const hearts = ['❤️','💕','🌹','💗','💖','✨'];
+  for (let i = 0; i < 30; i++) {
+    const h = document.createElement('span');
+    h.className = 'burst-heart';
+    h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+    const angle = Math.random() * 2 * Math.PI;
+    const dist  = 80 + Math.random() * 200;
+    const tx = Math.cos(angle) * dist;
+    const ty = Math.sin(angle) * dist;
+    h.style.cssText = `left:${cx}px;top:${cy}px;--tx:${tx}px;--ty:${ty}px;font-size:${1+Math.random()*1.5}rem;animation-delay:${Math.random()*.2}s;`;
+    layer.appendChild(h);
+  }
+  setTimeout(() => layer.innerHTML = '', 1200);
+}
+
+// Escape "Non" button
 function escape(btn, page) {
   const card = btn.closest('.card');
   const cardRect = card.getBoundingClientRect();
-  const bW = btn.offsetWidth;
-  const bH = btn.offsetHeight;
-
-  // Shrink font on each attempt
   const key = 'no' + page;
   noSizes[key] = Math.max(9, noSizes[key] - 1.8);
   btn.style.fontSize = noSizes[key] + 'px';
   btn.style.padding  = noSizes[key] < 12 ? '.4rem .9rem' : '';
-
-  // Random position inside card bounds
-  const maxX = cardRect.width  - bW  - 20;
-  const maxY = cardRect.height - bH  - 20;
-  const x = 10 + Math.random() * maxX;
-  const y = 10 + Math.random() * maxY;
-
+  const maxX = cardRect.width  - btn.offsetWidth  - 20;
+  const maxY = cardRect.height - btn.offsetHeight - 20;
   btn.style.position = 'absolute';
-  btn.style.left = x + 'px';
-  btn.style.top  = y + 'px';
+  btn.style.left = (10 + Math.random() * maxX) + 'px';
+  btn.style.top  = (10 + Math.random() * maxY) + 'px';
   btn.style.transition = 'left .22s cubic-bezier(.4,0,.2,1), top .22s cubic-bezier(.4,0,.2,1), font-size .2s';
-
-  // Make sure card is relative
   card.style.position = 'relative';
   card.style.minHeight = '260px';
 }
 
-// ── Calendar ──
-let calYear, calMonth;
-const today = new Date();
-today.setHours(0,0,0,0);
-calYear  = today.getFullYear();
-calMonth = today.getMonth();
+// Joke overlay on activity page — appears after 3s of hesitation
+let jokeTimer = null;
+function showJokeOverlay() {
+  clearTimeout(jokeTimer);
+  jokeTimer = setTimeout(() => {
+    if (!selectedActivity) {
+      const overlay = document.getElementById('jokeOverlay');
+      overlay.classList.add('show');
+      setTimeout(() => overlay.classList.remove('show'), 3000);
+    }
+  }, 3000);
+}
 
+// Calendar
+let calYear, calMonth;
+const today = new Date(); today.setHours(0,0,0,0);
+calYear = today.getFullYear(); calMonth = today.getMonth();
 const months = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 const days   = ['Lu','Ma','Me','Je','Ve','Sa','Di'];
 
@@ -721,117 +444,74 @@ function renderCalendar() {
   document.getElementById('calTitle').textContent = months[calMonth] + ' ' + calYear;
   const grid = document.getElementById('calGrid');
   grid.innerHTML = '';
-
-  days.forEach(d => {
-    const lbl = document.createElement('div');
-    lbl.className = 'cal-day-label';
-    lbl.textContent = d;
-    grid.appendChild(lbl);
-  });
-
-  const first = new Date(calYear, calMonth, 1);
-  let startDay = first.getDay(); // 0=Sun
-  startDay = startDay === 0 ? 6 : startDay - 1; // Monday-first
-
-  for (let i = 0; i < startDay; i++) {
-    const empty = document.createElement('div');
-    empty.className = 'cal-day empty';
-    grid.appendChild(empty);
-  }
-
+  days.forEach(d => { const l = document.createElement('div'); l.className = 'cal-day-label'; l.textContent = d; grid.appendChild(l); });
+  let startDay = new Date(calYear, calMonth, 1).getDay();
+  startDay = startDay === 0 ? 6 : startDay - 1;
+  for (let i = 0; i < startDay; i++) { const e = document.createElement('div'); e.className = 'cal-day empty'; grid.appendChild(e); }
   const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
   for (let d = 1; d <= daysInMonth; d++) {
     const date = new Date(calYear, calMonth, d);
     const btn  = document.createElement('button');
-    btn.className = 'cal-day';
-    btn.textContent = d;
-
-    if (date < today) {
-      btn.classList.add('past');
-      btn.disabled = true;
-    } else {
+    btn.className = 'cal-day'; btn.textContent = d;
+    if (date < today) { btn.classList.add('past'); btn.disabled = true; }
+    else {
       if (date.getTime() === today.getTime()) btn.classList.add('today');
-
-      // Tooltip
-      const tip = document.createElement('span');
-      tip.className = 'cal-tip';
-      tip.textContent = "Ce jour-là j'ai rien prévu 👀";
-      btn.appendChild(tip);
-
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.cal-day').forEach(b => b.classList.remove('selected'));
-        btn.classList.add('selected');
-        selectedDate = date;
-        updatePreview();
-      });
-
-      if (selectedDate && date.getTime() === selectedDate.getTime()) {
-        btn.classList.add('selected');
-      }
+      const tip = document.createElement('span'); tip.className = 'cal-tip'; tip.textContent = "Ce jour-là j'ai rien prévu 👀"; btn.appendChild(tip);
+      btn.addEventListener('click', () => { document.querySelectorAll('.cal-day').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); selectedDate = date; updatePreview(); });
+      if (selectedDate && date.getTime() === selectedDate.getTime()) btn.classList.add('selected');
     }
     grid.appendChild(btn);
   }
 }
-
-function changeMonth(dir) {
-  calMonth += dir;
-  if (calMonth > 11) { calMonth = 0;  calYear++; }
-  if (calMonth < 0)  { calMonth = 11; calYear--; }
-  renderCalendar();
-}
-
-function updatePreview() {
-  const time = document.getElementById('timeInput').value;
-  if (selectedDate) {
-    const opts = { weekday:'long', day:'numeric', month:'long', year:'numeric' };
-    const dateStr = selectedDate.toLocaleDateString('fr-FR', opts);
-    document.getElementById('datePreview').textContent = '📅 ' + dateStr + ' à ' + time;
-  }
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  renderCalendar();
-  document.getElementById('timeInput').addEventListener('input', updatePreview);
-});
+function changeMonth(dir) { calMonth += dir; if (calMonth > 11) { calMonth = 0; calYear++; } if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); }
+function updatePreview() { const time = document.getElementById('timeInput').value; if (selectedDate) { document.getElementById('datePreview').textContent = '📅 ' + selectedDate.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', year:'numeric' }) + ' à ' + time; } }
+document.addEventListener('DOMContentLoaded', () => { renderCalendar(); document.getElementById('timeInput').addEventListener('input', updatePreview); });
 renderCalendar();
 
 function validateDate() {
-  if (!selectedDate) {
-    alert('Choisis une date d\'abord 😊');
-    return;
-  }
-  const time = document.getElementById('timeInput').value;
-  const opts = { weekday:'long', day:'numeric', month:'long', year:'numeric' };
-  document.getElementById('f_date').value  = selectedDate.toLocaleDateString('fr-FR', opts);
-  document.getElementById('f_heure').value = time;
+  if (!selectedDate) { alert('Choisis une date d\'abord 😊'); return; }
+  document.getElementById('f_date').value  = selectedDate.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  document.getElementById('f_heure').value = document.getElementById('timeInput').value;
   goTo(4);
 }
 
-// ── Activities ──
+// Activities
 function selectActivity(btn, name) {
   document.querySelectorAll('.activity-btn').forEach(b => b.classList.remove('selected'));
   btn.classList.add('selected');
   selectedActivity = name;
+  clearTimeout(jokeTimer);
+  document.getElementById('jokeOverlay').classList.remove('show');
+  const restoField = document.getElementById('restoField');
+  if (name.includes('Restaurant')) { restoField.classList.add('visible'); }
+  else { restoField.classList.remove('visible'); document.getElementById('restoInput').value = ''; }
   const actBtn = document.getElementById('actBtn');
-  actBtn.disabled = false;
-  actBtn.style.opacity = '1';
+  actBtn.disabled = false; actBtn.style.opacity = '1';
 }
 
 function validateActivity() {
   if (!selectedActivity) return;
   document.getElementById('f_activite').value = selectedActivity;
+  document.getElementById('f_resto').value = document.getElementById('restoInput').value || 'Pas de préférence';
   goTo(5);
 }
 
-// ── Submit ──
+// Address joke
+const badWords = ['je sais pas', 'sais pas', 'aucune idée', 'aucune idee', 'je sais po', 'boh', 'bof', 'idk', '???', '...',];
+function checkAddress() {
+  const val = document.getElementById('addressInput').value.toLowerCase().trim();
+  const isBad = badWords.some(w => val.includes(w));
+  document.getElementById('addrJoke').classList.toggle('visible', isBad);
+}
+
+// Submit
 function submitForm() {
   const addr = document.getElementById('addressInput').value.trim();
-  if (!addr) {
-    alert('N\'oublie pas ton adresse 😊');
-    return;
-  }
+  if (!addr) { alert('N\'oublie pas ton adresse 😊'); return; }
+  const val = addr.toLowerCase();
+  const isBad = badWords.some(w => val.includes(w));
+  if (isBad) { document.getElementById('addrJoke').classList.add('visible'); return; }
   document.getElementById('f_adresse').value = addr;
-
   fetch('https://formspree.io/f/mojyblla', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -839,37 +519,23 @@ function submitForm() {
       date_choisie:  document.getElementById('f_date').value,
       heure_choisie: document.getElementById('f_heure').value,
       activite:      document.getElementById('f_activite').value,
+      restaurant:    document.getElementById('f_resto').value,
       adresse:       addr
     })
   })
   .then(r => r.json())
-  .then(() => {
-    goTo(6);
-    launchConfetti();
-  })
-  .catch(() => {
-    // submit anyway
-    goTo(6);
-    launchConfetti();
-  });
+  .then(() => { goTo(6); launchConfetti(); })
+  .catch(()  => { goTo(6); launchConfetti(); });
 }
 
-// ── Confetti ──
+// Confetti
 function launchConfetti() {
   const colors = ['#e8445a','#f9a8b5','#d4a853','#ffd6dd','#fff','#c0304a'];
   const wrap = document.getElementById('confettiWrap');
   for (let i = 0; i < 80; i++) {
     const c = document.createElement('div');
     c.className = 'confetti-piece';
-    c.style.cssText = `
-      left:${Math.random()*100}%;
-      background:${colors[Math.floor(Math.random()*colors.length)]};
-      width:${6+Math.random()*8}px;
-      height:${6+Math.random()*8}px;
-      border-radius:${Math.random()>.5?'50%':'2px'};
-      animation-duration:${2+Math.random()*2}s;
-      animation-delay:${Math.random()*.8}s;
-    `;
+    c.style.cssText = `left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.8}s;`;
     wrap.appendChild(c);
   }
 }
