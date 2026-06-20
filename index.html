@@ -32,7 +32,6 @@ body {
   position: relative;
 }
 
-/* Floating hearts bg */
 .hearts-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
 .heart-float { position: absolute; bottom: -60px; opacity: 0; animation: floatUp linear infinite; user-select: none; }
 @keyframes floatUp {
@@ -42,12 +41,10 @@ body {
   100% { transform: translateY(-110vh) rotate(12deg); opacity: 0; }
 }
 
-/* Pages */
 .page { display: none; flex-direction: column; align-items: center; justify-content: center; width: 100%; min-height: 100vh; padding: 2rem 1rem; position: relative; z-index: 1; }
 .page.active { display: flex; animation: fadeSlide .65s cubic-bezier(.4,0,.2,1) both; }
 @keyframes fadeSlide { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
-/* Card */
 .card {
   background: var(--card-bg);
   border-radius: var(--radius);
@@ -72,7 +69,6 @@ body {
 }
 @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-/* Typography */
 .page-badge { display: inline-block; font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--rose); background: var(--rose-pale); border: 1px solid var(--rose-light); padding: .28rem .9rem; border-radius: 50px; margin-bottom: 1.4rem; }
 .emoji-big { font-size: 3.2rem; display: block; margin-bottom: 1rem; animation: bounce 2.2s ease-in-out infinite; }
 @keyframes bounce { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-9px) scale(1.05); } }
@@ -80,14 +76,13 @@ h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.05rem; font-weight: 
 h1 em { color: var(--rose); font-style: italic; }
 .subtitle { color: var(--muted); font-size: .83rem; font-weight: 300; margin-bottom: 2.2rem; letter-spacing: .03em; }
 
-/* Buttons */
 .btn-wrap { display: flex; gap: 1.2rem; justify-content: center; align-items: center; position: relative; min-height: 54px; }
 .btn { padding: .8rem 2.2rem; border-radius: 50px; border: none; font-size: .95rem; font-family: 'DM Sans', sans-serif; font-weight: 500; cursor: pointer; transition: transform .15s, box-shadow .15s; white-space: nowrap; min-width: 100px; }
 .btn-yes { background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%); color: #fff; box-shadow: 0 6px 20px rgba(232,68,90,.38); z-index: 2; }
 .btn-yes:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 28px rgba(232,68,90,.48); }
 .btn-no { background: #fff; color: #ccc; border: 1.5px solid #eee; position: relative; z-index: 2; min-width: 100px; }
 
-/* Heart explosion */
+/* Heart burst */
 .heart-burst { position: fixed; inset: 0; pointer-events: none; z-index: 100; overflow: hidden; }
 .burst-heart { position: absolute; font-size: 1.5rem; opacity: 0; animation: burstFly .8s ease-out forwards; }
 @keyframes burstFly {
@@ -107,15 +102,7 @@ h1 em { color: var(--rose); font-style: italic; }
   transition: opacity .4s;
 }
 .joke-overlay.show { opacity: 1; pointer-events: all; }
-.joke-overlay-text {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2rem;
-  color: #fff;
-  text-align: center;
-  padding: 2rem;
-  line-height: 1.4;
-  animation: pulseTxt 1s ease-in-out infinite;
-}
+.joke-overlay-text { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: #fff; text-align: center; padding: 2rem; line-height: 1.4; animation: pulseTxt 1s ease-in-out infinite; }
 @keyframes pulseTxt { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
 .joke-overlay-sub { color: rgba(255,255,255,.75); font-size: .9rem; margin-top: .8rem; }
 
@@ -150,20 +137,13 @@ h1 em { color: var(--rose); font-style: italic; }
 .activity-btn.selected { border-color: var(--rose); background: var(--rose-pale); box-shadow: 0 6px 20px rgba(232,68,90,.18); }
 .activity-btn.selected .act-name { color: var(--rose); }
 
-/* Restaurant field */
-.resto-field { width: 100%; margin-bottom: 1rem; display: none; animation: fadeSlide .4s ease both; }
-.resto-field.visible { display: block; }
-.resto-label { font-size: .8rem; color: var(--muted); margin-bottom: .4rem; text-align: left; display: block; }
-
-/* Address */
-.input-wrap { width: 100%; margin-bottom: .6rem; }
-.fancy-input { width: 100%; border: 2px solid #f0e8ea; border-radius: 16px; padding: 1rem 1.2rem; font-family: 'DM Sans', sans-serif; font-size: .95rem; color: var(--dark); outline: none; transition: border-color .2s, box-shadow .2s; resize: none; min-height: 90px; background: #fff; }
+.extra-field { width: 100%; margin-bottom: 1rem; display: none; animation: fadeSlide .4s ease both; }
+.extra-field.visible { display: block; }
+.extra-label { font-size: .8rem; color: var(--muted); margin-bottom: .4rem; text-align: left; display: block; }
+.fancy-input { width: 100%; border: 2px solid #f0e8ea; border-radius: 16px; padding: .75rem 1rem; font-family: 'DM Sans', sans-serif; font-size: .95rem; color: var(--dark); outline: none; transition: border-color .2s, box-shadow .2s; background: #fff; }
 .fancy-input::placeholder { color: #ccc; }
 .fancy-input:focus { border-color: var(--rose); box-shadow: 0 0 0 4px rgba(232,68,90,.08); }
-.addr-joke { font-size: .8rem; color: var(--rose); background: var(--rose-pale); border: 1px solid var(--rose-light); border-radius: 10px; padding: .5rem .9rem; margin-bottom: 1rem; opacity: 0; transition: opacity .3s; text-align: center; }
-.addr-joke.visible { opacity: 1; }
 
-/* Submit */
 .btn-submit { width: 100%; padding: .95rem; border-radius: 50px; border: none; background: linear-gradient(135deg, var(--rose), var(--rose-dark)); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500; cursor: pointer; box-shadow: 0 6px 22px rgba(232,68,90,.38); transition: transform .15s, box-shadow .15s; margin-top: .6rem; }
 .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(232,68,90,.46); }
 
@@ -182,14 +162,10 @@ h1 em { color: var(--rose); font-style: italic; }
 <body>
 
 <div class="hearts-bg" id="heartsBg"></div>
-
-<!-- Joke overlay (page 4) -->
 <div class="joke-overlay" id="jokeOverlay">
   <div class="joke-overlay-text">T'inquiète pas pour l'argent,<br>quand je cours, tu cours 😌💕</div>
   <div class="joke-overlay-sub">Choisis ton activité dans un instant…</div>
 </div>
-
-<!-- Heart burst layer -->
 <div class="heart-burst" id="heartBurst"></div>
 
 <!-- PAGE 1 -->
@@ -205,7 +181,7 @@ h1 em { color: var(--rose); font-style: italic; }
     </div>
   </div>
   <div class="progress">
-    <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
   </div>
 </div>
 
@@ -222,7 +198,7 @@ h1 em { color: var(--rose); font-style: italic; }
     </div>
   </div>
   <div class="progress">
-    <div class="dot done"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot done"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
   </div>
 </div>
 
@@ -251,7 +227,7 @@ h1 em { color: var(--rose); font-style: italic; }
     </div>
   </div>
   <div class="progress">
-    <div class="dot done"></div><div class="dot done"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot done"></div><div class="dot done"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
   </div>
 </div>
 
@@ -273,28 +249,27 @@ h1 em { color: var(--rose); font-style: italic; }
       <button class="activity-btn" onclick="selectActivity(this,'Restaurant 🍽️')">
         <span class="act-icon">🍽️</span><span class="act-name">Restaurant</span>
       </button>
-      <button class="activity-btn" onclick="selectActivity(this,'Promenade 🌿')">
-        <span class="act-icon">🌿</span><span class="act-name">Promenade</span>
-      </button>
       <button class="activity-btn" onclick="selectActivity(this,'Cinéma + Restaurant 🎬🍽️')" style="grid-column:span 2;">
         <span class="act-icon">🎬🍽️</span><span class="act-name">Cinéma + Restaurant</span>
-      </button>
-      <button class="activity-btn" onclick="selectActivity(this,'Laser Game 🔫')">
-        <span class="act-icon">🔫</span><span class="act-name">Laser Game</span>
-      </button>
-      <button class="activity-btn" onclick="selectActivity(this,'Escape Game 🔐')">
-        <span class="act-icon">🔐</span><span class="act-name">Escape Game</span>
       </button>
       <button class="activity-btn" onclick="selectActivity(this,'Improvisation 🎲')" style="grid-column:span 2;">
         <span class="act-icon">🎲</span><span class="act-name">Improvisation — on se voit et on décide sur le moment !</span>
       </button>
+      <button class="activity-btn" onclick="selectActivity(this,'Autres')" style="grid-column:span 2;">
+        <span class="act-icon">✨</span><span class="act-name">Autres — j'ai une idée !</span>
+      </button>
     </div>
 
-    <div class="resto-field" id="restoField">
-      <label class="resto-label">🍽️ Un restaurant en particulier ?</label>
-      <input type="text" class="fancy-input" id="restoInput"
-        placeholder="Ex: Chez Maman, Le Petit Bistro... 😋"
-        style="min-height:auto;padding:.75rem 1rem;">
+    <!-- Champ restaurant -->
+    <div class="extra-field" id="restoField">
+      <label class="extra-label">🍽️ Un restaurant en particulier ?</label>
+      <input type="text" class="fancy-input" id="restoInput" placeholder="Ex: Chez Maman, Le Petit Bistro... 😋">
+    </div>
+
+    <!-- Champ autres activités -->
+    <div class="extra-field" id="autresField">
+      <label class="extra-label">✨ Quelle activité tu as en tête ?</label>
+      <input type="text" class="fancy-input" id="autresInput" placeholder="Dis-moi tout 👀">
     </div>
 
     <button class="btn-submit" onclick="validateActivity()" style="opacity:.4;" id="actBtn" disabled>
@@ -302,45 +277,41 @@ h1 em { color: var(--rose); font-style: italic; }
     </button>
   </div>
   <div class="progress">
-    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot active"></div><div class="dot"></div>
   </div>
 </div>
 
-<!-- PAGE 5 — Adresse -->
-<div class="page" id="page5">
+<!-- PAGE 4b — Pas de restaurant renseigné -->
+<div class="page" id="page4b">
   <div class="card">
-    <span class="page-badge">🚗 Presque fini !</span>
-    <span class="emoji-big">🚗</span>
-    <h1>Okay super ma <em>Hinata</em>,<br>je t'enverrai un Uber !</h1>
-    <p class="subtitle">Donne-moi ton adresse et je m'occupe de tout 😇</p>
-    <div class="input-wrap">
-      <textarea class="fancy-input" id="addressInput"
-        placeholder="Ton adresse... promis je viens pas à l'improviste 😇"
-        oninput="checkAddress()"></textarea>
+    <span class="page-badge">🍽️ Hmm…</span>
+    <span class="emoji-big">🥺</span>
+    <h1>Tu peux me <em>faciliter la tâche</em> au moins en me disant tes préférences ?</h1>
+    <p class="subtitle">Un petit indice suffira 😇</p>
+    <div class="extra-field visible" style="margin-bottom:1.4rem;">
+      <label class="extra-label">🍽️ Tes préférences culinaires</label>
+      <input type="text" class="fancy-input" id="restoInput2" placeholder="Ex: japonais, italien, burger... 😋">
     </div>
-    <div class="addr-joke" id="addrJoke">
-      Moi non plus mais bon 😅… Allez donne la vraie adresse 👀
-    </div>
-    <button class="btn-submit" onclick="submitForm()">Envoyer 💌</button>
+    <button class="btn-submit" onclick="validateResto()">C'est noté 🤎</button>
   </div>
   <div class="progress">
-    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot active"></div><div class="dot"></div>
+    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot"></div>
   </div>
 </div>
 
-<!-- PAGE 6 — Fin -->
-<div class="page" id="page6">
+<!-- PAGE 5 — Fin -->
+<div class="page" id="page5">
   <div class="confetti-wrap" id="confettiWrap"></div>
   <div class="card" style="position:relative;z-index:2;">
     <span class="emoji-big" style="font-size:4rem;">💕</span>
-    <h1 style="font-size:2.4rem;">Super <em>Bisous</em> 💕</h1>
+    <h1 style="font-size:2rem;">Super <em>Bisous</em><br>ma petite Sajdath 💕</h1>
     <p style="color:var(--muted);margin-top:.8rem;font-size:.9rem;line-height:1.6;">
       J'attends ce moment avec impatience<br>
       <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:var(--rose);">~ à très vite 🌹</span>
     </p>
   </div>
   <div class="progress" style="margin-top:1.6rem;">
-    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot active"></div>
+    <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot active"></div>
   </div>
 </div>
 
@@ -349,7 +320,6 @@ h1 em { color: var(--rose); font-style: italic; }
   <input type="hidden" name="heure_choisie" id="f_heure">
   <input type="hidden" name="activite"      id="f_activite">
   <input type="hidden" name="restaurant"    id="f_resto">
-  <input type="hidden" name="adresse"       id="f_adresse">
 </form>
 
 <script>
@@ -366,27 +336,24 @@ for (let i = 0; i < 20; i++) {
 
 let selectedDate = null, selectedActivity = null;
 const noSizes = { no1: 16, no2: 16 };
+let jokeTimer = null;
 
-// Navigation
 function goTo(n) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page' + n).classList.add('active');
   window.scrollTo(0, 0);
-  if (n === 4) showJokeOverlay();
+  if (n === 4) startJokeTimer();
 }
 
-// Page 1 Oui → explosion de cœurs puis page 2
 function yesPage1() {
   burstHearts();
   setTimeout(() => goTo(2), 900);
 }
 
-// Heart burst
 function burstHearts() {
   const layer = document.getElementById('heartBurst');
   layer.innerHTML = '';
-  const cx = window.innerWidth / 2;
-  const cy = window.innerHeight / 2;
+  const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
   const hearts = ['❤️','💕','🌹','💗','💖','✨'];
   for (let i = 0; i < 30; i++) {
     const h = document.createElement('span');
@@ -394,15 +361,12 @@ function burstHearts() {
     h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
     const angle = Math.random() * 2 * Math.PI;
     const dist  = 80 + Math.random() * 200;
-    const tx = Math.cos(angle) * dist;
-    const ty = Math.sin(angle) * dist;
-    h.style.cssText = `left:${cx}px;top:${cy}px;--tx:${tx}px;--ty:${ty}px;font-size:${1+Math.random()*1.5}rem;animation-delay:${Math.random()*.2}s;`;
+    h.style.cssText = `left:${cx}px;top:${cy}px;--tx:${Math.cos(angle)*dist}px;--ty:${Math.sin(angle)*dist}px;font-size:${1+Math.random()*1.5}rem;animation-delay:${Math.random()*.2}s;`;
     layer.appendChild(h);
   }
   setTimeout(() => layer.innerHTML = '', 1200);
 }
 
-// Escape "Non" button
 function escape(btn, page) {
   const card = btn.closest('.card');
   const cardRect = card.getBoundingClientRect();
@@ -420,9 +384,7 @@ function escape(btn, page) {
   card.style.minHeight = '260px';
 }
 
-// Joke overlay on activity page — appears after 3s of hesitation
-let jokeTimer = null;
-function showJokeOverlay() {
+function startJokeTimer() {
   clearTimeout(jokeTimer);
   jokeTimer = setTimeout(() => {
     if (!selectedActivity) {
@@ -475,43 +437,47 @@ function validateDate() {
   goTo(4);
 }
 
-// Activities
 function selectActivity(btn, name) {
   document.querySelectorAll('.activity-btn').forEach(b => b.classList.remove('selected'));
   btn.classList.add('selected');
   selectedActivity = name;
   clearTimeout(jokeTimer);
   document.getElementById('jokeOverlay').classList.remove('show');
-  const restoField = document.getElementById('restoField');
-  if (name.includes('Restaurant')) { restoField.classList.add('visible'); }
-  else { restoField.classList.remove('visible'); document.getElementById('restoInput').value = ''; }
+  document.getElementById('restoField').classList.toggle('visible', name.includes('Restaurant'));
+  document.getElementById('autresField').classList.toggle('visible', name === 'Autres');
+  if (!name.includes('Restaurant')) document.getElementById('restoInput').value = '';
+  if (name !== 'Autres') document.getElementById('autresInput').value = '';
   const actBtn = document.getElementById('actBtn');
   actBtn.disabled = false; actBtn.style.opacity = '1';
 }
 
 function validateActivity() {
   if (!selectedActivity) return;
-  document.getElementById('f_activite').value = selectedActivity;
-  document.getElementById('f_resto').value = document.getElementById('restoInput').value || 'Pas de préférence';
-  goTo(5);
+  const activite = selectedActivity === 'Autres'
+    ? (document.getElementById('autresInput').value || 'Autres')
+    : selectedActivity;
+  document.getElementById('f_activite').value = activite;
+
+  // Si restaurant sans préférence → page intermédiaire
+  if (selectedActivity.includes('Restaurant')) {
+    const resto = document.getElementById('restoInput').value.trim();
+    if (!resto) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page4b').classList.add('active');
+      return;
+    }
+    document.getElementById('f_resto').value = resto;
+  }
+  submitAndFinish();
 }
 
-// Address joke
-const badWords = ['je sais pas', 'sais pas', 'aucune idée', 'aucune idee', 'je sais po', 'boh', 'bof', 'idk', '???', '...',];
-function checkAddress() {
-  const val = document.getElementById('addressInput').value.toLowerCase().trim();
-  const isBad = badWords.some(w => val.includes(w));
-  document.getElementById('addrJoke').classList.toggle('visible', isBad);
+function validateResto() {
+  const val = document.getElementById('restoInput2').value.trim();
+  document.getElementById('f_resto').value = val || 'Pas de préférence';
+  submitAndFinish();
 }
 
-// Submit
-function submitForm() {
-  const addr = document.getElementById('addressInput').value.trim();
-  if (!addr) { alert('N\'oublie pas ton adresse 😊'); return; }
-  const val = addr.toLowerCase();
-  const isBad = badWords.some(w => val.includes(w));
-  if (isBad) { document.getElementById('addrJoke').classList.add('visible'); return; }
-  document.getElementById('f_adresse').value = addr;
+function submitAndFinish() {
   fetch('https://formspree.io/f/mojyblla', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -519,16 +485,13 @@ function submitForm() {
       date_choisie:  document.getElementById('f_date').value,
       heure_choisie: document.getElementById('f_heure').value,
       activite:      document.getElementById('f_activite').value,
-      restaurant:    document.getElementById('f_resto').value,
-      adresse:       addr
+      restaurant:    document.getElementById('f_resto').value || 'N/A'
     })
   })
-  .then(r => r.json())
-  .then(() => { goTo(6); launchConfetti(); })
-  .catch(()  => { goTo(6); launchConfetti(); });
+  .then(() => { goTo(5); launchConfetti(); })
+  .catch(()  => { goTo(5); launchConfetti(); });
 }
 
-// Confetti
 function launchConfetti() {
   const colors = ['#e8445a','#f9a8b5','#d4a853','#ffd6dd','#fff','#c0304a'];
   const wrap = document.getElementById('confettiWrap');
